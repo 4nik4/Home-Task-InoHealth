@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Patient {
+  id            Int      @id @default(autoincrement())
+  clientId      String
+  dateBirthdate String
+  gender        Int
+  ethnicity     Int
+  createdAt     DateTime @default(now())
+  records       Record[]
+
+  @@index([clientId])
+}
+
+model Record {
+  id             Int      @id @default(autoincrement())
+  patientId      Int
+  dateTesting    String
+  creatine       Float
+  chloride       Float
+  fastingGlucose Float
+  potassium      Float
+  sodium         Float
+  totalCalcium   Float
+  totalProtein   Float
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId])
+  @@index([dateTesting])
+}
